@@ -783,7 +783,7 @@ These are actual environment variables, unlike the Python constants above. Set t
 These are a few things that I want to implement in the future but so far haven't done
 
 * Separate the configuration flags from the main script in a different file
-* Most of the project was vibecoded with the help of several LLMs, and while the current build appears to be fully usable, those with better coding knowledge could probably help patch any issues.
+* Most development of my project has been AI assisted with the help of several LLMs. I've been designing the architecture and testing builds, however those with better coding knowledge could probably help patch any issues that Claude Opus 5.5 is unable to.
 * Further improved timestamp labelling
 * Further improved estimated era accuracy for songs without a year tag
 
