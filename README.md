@@ -1,5 +1,4 @@
 # Musiclyse
-A highly configurable piece of local AI chatbot software that can "listen" to music via a multi-step analysis engine, compare tracks and more.
 
 ![Musiclyse - Local Music Discussion](https://gourlish.altervista.org/musiclyse/musiclyselogo.svg)
 
