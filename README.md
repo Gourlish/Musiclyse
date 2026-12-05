@@ -3,13 +3,15 @@ A highly configurable piece of local AI chatbot software that can "listen" to mu
 
 ![Musiclyse - Local Music Discussion](https://gourlish.altervista.org/musiclyse/musiclyselogo.svg)
 
-![The Free Music Analyser](https://gourlish.altervista.org/musiclyse/slogan.svg)
+<p align="center">
+  <img src="https://gourlish.altervista.org/musiclyse/mascot.png" width="298.5" alt="Description of image">
+</p>
+
+![Your Musicology Mate](https://gourlish.altervista.org/musiclyse/slogannew.svg)
 
 ![Chat About Your Songs](https://gourlish.altervista.org/musiclyse/chat.svg)
 
 ![100 Percent Local](https://gourlish.altervista.org/musiclyse/local.svg)
-
-![Musiclyse - Screenshot](https://gourlish.altervista.org/musiclyse/Musiclyse07.png) 
 
 # About:
 
@@ -17,7 +19,7 @@ Musiclyse is a Python script designed for high-spec Macs (it is easily portable 
 
 # Key features:
 
-The following features are all included in Musiclyse 0.8:
+The following features are all included in Musiclyse 0.9:
 
 * Beat, melody, genre, vocal, song key, song structure, scale and era analysis. Accuracy for many things has been significantly improved in 0.7.
 * Talk about the music theory behind a song.
@@ -31,31 +33,34 @@ The following features are all included in Musiclyse 0.8:
 * Import two tracks together to compare them easily via both musical and sonic signature analysis.
 * Specify a range (x seconds to y seconds) in a track to analyse for faster processing and more precise analysis.
 * Export your .json files to specially formatted .txt files, allowing any general purpose LLM to "listen" to music and have highly contextual discussions about one or more songs. You can do this via musiclyse_export.py.
-* Seamlessly analyse music videos
-* Save memories for a highly personalised music obsessed friend
+* Analyse general audio, for example interviews, via a much faster pipeline
+* Seamlessly analyse and discuss music videos, silent videos and general audio videos
+* Save memories for a highly personalised music obsessed friend, plus memories for each custom persona
 
 ## The Musiclyse Pipeline
 
-Below is the pipeline for Musiclyse 0.8:
+Below is the pipeline for Musiclyse 0.9:
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline8.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline1.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline7.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline2.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline6.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline3.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline5.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline4.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline4.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline5.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline3.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline6.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline2.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline7.png)
 
-![100 Percent Local](https://gourlish.altervista.org/musiclyse/pipelineimg/pipeline1.png)
+![](https://gourlish.altervista.org/musiclyse/pipelineimg09/pipeline8.png)
+
 
 ## Version history:
 
+* Musiclyse 0.9 - Coming soon
 * 2026/11/20 - Musiclyse 0.8 - Split the script from a monolithic piece into smaller modules for better reliability. Settings are in their own file. Whisper now detects the language of a song before transcribing lyrics to avoid hallucinations (eg: English being incorrectly transcribed into Welsh gibberish). Improvements in MIDI detection for more accurate music theory discussion on tracks. Timestamp and section labelling rules have been retuned to account for the changes in MIDI detection. Improvements made to how the singer identity stage looks up an artist and song via the Wikipedia RAG database, as well as other singer identity accuracy improvements. The default chatbot now knows the current date (its own knowledge is still limited to Gemma 4's cutoff of circa January 2025), and knows it is running locally rather than in the cloud. This does not apply to custom or game personas. Added /undo command, allowing you to delete the previous question/response and any content shared with it (videos/images/songs/wiki database articles). Improved Wikipedia /lookup capabilities and refined the /lookup-search tool. Implemented some hallucination mitigations for the default persona chat. Removed context limit of 8 images per request; you can now fit in as many as will fit within the context window. Implemented some formatting tweaks in the chat output. Improved the descriptive handling of music videos. Added /memory command to let the default chatbot reminisce about past discussions - use it on your thoughts you wish. /batch now defaults to a /batch folder within your Musiclyse root folder. You can now scan tracks and music videos with a standalone album artwork image via --cover, or where something (eg: a music video) lacks cover artwork, a photo of a vocalist to determine vocalist identity better. Improved chat on question context recognition and recognising the user's language. Will now show at the start of each message when using the custom persona. Implemented safeguards to reduce the likelyhood of chatbot hallucinations (though it can still accept false corrections from a user). Improved the reliability of exports in a number of areas. Fixed some bugs in the genre check relabelling rules.
 * 2026/11/09 - Musiclyse 0.7. Completely overhauled the built in chatbot functionality. It no longer accepts raw .JSON files and now instead relies on .txt export files, which contain the same data in LLM-prompted form, for much better efficiency and fluidity. It should feel a lot less stiff or "drunk" than it did before, and these files contain all of the same descriptive data about tracks. The new default chatbot is really fun and witty; you'll love it. You can now save and load conversations. Unsaved conversation text remains in RAM only, as was the case previously. Now uses Gemma 4 31B as the output LLM. Conversations should feel much more fluid than they did with Muse Glimmer, which sounded sort of drunk. You can now enter /load "" or '' and it will give you a dropdown of tracks you've analysed and exported to select from. Commands have been updated to reflect the overhauled chatbot. Further refined vocalist identity detection. Added a game mode - right now there are 4 games (they're custom LLM prompts that serve specific functions). 3 are different censo from historic contexts (the Brezhnev-era USSR, the US during McCarthyism and the explicit lyric panic of the 1980s) that you can test, while one is a tool designed to tell you if a song would likely be suitable for a pop hit today. Vastly strengthened the singer identity algorithm (it still relies heavily for ambiguous cases on metadata and the wiki database, though). Added MTG-Jamendo model for additional instrument detection details. MOSS-Music now gives additional passes to allow for additional instrument playing style or production details on some tracks. Fixed a number of small bugs. Personas now take a few seconds to be accepted (or declined). I introduced this safety check due to stumbling upon an unintended problem where /persona mode in the rewritten chat was bypassing Gemma's usual safety guardrails on who it would roleplay as. Typing /load ""/'' will now bring down a dropdown menu to make it easier for you to select your song(s). Fixed a problem where certain genres listings were defaulting to scripted examples; specific genre detection should now be better. Exporter scripts now contain more information about the production details of tracks via the listening_details section of .json analysis files. Audio from video files can now be analysed without the need to convert first. Musiclyse now supports video analysis alongside talking about the music of a video! "Thinking..." progress notices in the chat now disappear when the output begins generating. Unneccessary LLM-written changelogs have been removed from the public version, making the file sizes smaller. If you would like a copy with LLM notes for development purposes (under the terms of the MIT license), please contact me at rjdgourley@outlook.com and I'll send them over to you. Integrated the functionality of the export script inside the main script. Added SongFormer for improved section labelling. Timestamps and section labels should now be noticeably more accurate on many tracks. Made BPM fixes that were causing double speed detection on some tracks. Added a license disclaimer on the startup screen. Added a /help menu. You no longer need to start Ollama manually before launching the script - it will open, if a local Ollama server is not already running, when you launch Musiclyse.
 * 2026/10/30 - Musiclyse 0.6.2. Brings major improvements to the export script, allowing for more in-depth and accurate conversations about tracks with general purpose LLMs. Fixes a number of minor bugs in the main script, but changes little in the song analysis pipeline.
