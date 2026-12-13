@@ -941,4 +941,4 @@ These are a few things that I want to implement in the future but so far haven't
 
 
 
-![A Gourlish Vibe Project](https://gourlish.altervista.org/musiclyse/GourlishVibeProject.png))
+![A Gourlish Vibe Project](https://gourlish.altervista.org/musiclyse/GourlishVibeProject.png)
