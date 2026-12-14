@@ -60,7 +60,7 @@ Below is the pipeline for Musiclyse 0.9:
 ## Version history:
 
 * 2026/12/14 - December 2026 Wikipedia Database updates - updated music_wiki_lite.db and music_wiki_heavy.db to Wikimedia's 1st December 2026 dump. The heavy database also now includes additional pop culture articles that were not in the August revision, and also contains fixes preventing image captions from being included in articles. By default Musiclyse is configured to use music_wiki_heavy.db, which should be in your root installation folder (the one you launch the software from). If you're on a tighter storage budget and want to use music_wiki_lite.db, change the WIKI_DB_PATH flag in musiclyse-(version)-settings.py to  WIKI_DB_PATH = "music_wiki_lite.db".
-* Coming soon - Musiclyse 0.9.1 - Fixed an issue where both the default and custom chat personas became too agreeable if the user gave an opinion that didn't match the evidence - they are now less swayed by the user when it comes to giving their own opinion. Fixed an issue where custom personas could randomly switch mid-conversation to a secondary character that was mentioned in a prompt. Overhauled how image based personas work and the safety check criteria for image based personas. Strengthened the safety check for text based persona prompts. Improved detection of separate individuals in videos, and attempted improvement of what each individual in a video looks like. Doubled the default token limit in conversations for video analysis files from 32000 to 64000. Beat grids for songs can now show a different time signature where a song is not in 4/4. Implemented a warning on /songanalysis and /songbatch for songs without any tagged lyrics. Implemented a warning (which only occurs the first time in a session) for the /undo command, stating that it will delete content in the terminal window that predates the start of the current Musiclyse session. Fixes various issues that had affected certain song export files, including Auto-Tune being falsely stated for tracks released before 1997, general pitch correction on tracks predating 1978, songs on compilation albums being states as from the year of the compilation album, unusually high note false positives, and cases where modes were incorrectly detected. Added the /about command, and updated the design of the logo screen that you'll see on startup and if you type /about.
+* 2026/12/14 - Musiclyse 0.9.1 - Fixed an issue where both the default and custom chat personas became too agreeable if the user gave an opinion that didn't match the evidence - they are now less swayed by the user when it comes to giving their own opinion. Fixed an issue where custom personas could randomly switch mid-conversation to a secondary character that was mentioned in a prompt. Overhauled how image based personas work and the safety check criteria for image based personas. Strengthened the safety check for text based persona prompts. Improved detection of separate individuals in videos, and attempted improvement of what each individual in a video looks like. Doubled the default token limit in conversations for video analysis files from 32000 to 64000. Beat grids for songs can now show a different time signature where a song is not in 4/4. Implemented a warning on /songanalysis and /songbatch for songs without any tagged lyrics. Implemented a warning (which only occurs the first time in a session) for the /undo command, stating that it will delete content in the terminal window that predates the start of the current Musiclyse session. Fixes various issues that had affected certain song export files, including Auto-Tune being falsely stated for tracks released before 1997, general pitch correction on tracks predating 1978, songs on compilation albums being states as from the year of the compilation album, unusually high note false positives, and cases where modes were incorrectly detected. Added the /about command, and updated the design of the logo screen that you'll see on startup and if you type /about.
 * 2026/12/05 - Musiclyse 0.9 - Tidied the /help menu. Subsequent (after the first) loaded export files in chats now reuse the same notes as the initial song export, allowing noticeably lower token usage with the same accuracy. Changes many commands to improve clarity, consistency and reliability - see the full list down below. Can now analyse general purpose audio such as interviews via a much simpler pipeline, including non-music audio videos (via /audiovideoanalyse and /audiovideoload). You can now load multiple videos on one line. Improved video analysis handling - it will now focus on importing images of frames that contain different subjects in a video. Video analysis handling has also been improved, reducing slowdowns from errors. The /songexport and /audioexport commands now only write songs without a specified export; use the new --all flag to overwrite all existing files if copies already exist. You can now manually specify the language of a song or piece of spoken audio via --language when using the single-analysis mode (this is not available in batch mode). You can now save and load personas via /personasave and /personaload. Saved personas can have their own memories. The commands /memory status and /memory check have been introduced to allow you respectively to check if a current persona has its memories on or off, along with being able to check the current memory status of all personas. Apostrophes in names and questions should no longer break commands. Musiclyse can now write essays via /deeptalk - this will work in all personas except game ones. You can now specify the number of stills to import with videos up to a maximum of 256 (it still defaults to 6). Refined the Wikipedia /lookup and /lookup-search retrieval algorithm for finding the most relevant bits of articles to keep token use down; also implemented /lookup-full and /lookup-full-search for importing entire Wikipedia articles into the chat context window. The commands /songload and /audioload will now work after a query rather than only before it, consistent with other commands. Improved token optimisation for importing images (this will cause Musiclyse to hang for a few seconds to a minute, depending on your machine, while it checks your version of Ollama the first time you start it up, or after an Ollama update). Implemented the commands /songfind, /similar and /library for better analysed song overview purposes, and /play to allow you to hear sections of your songs in conversations. Implements across the board bug fixes. Ollama's background window will now, by default, close with Musiclyse. I've also bundled 0.9 with an Ollama behaviour override settings file. Makes some improvements and fixes to song exports. The song analysis pipeline remains more or less unchanged from 0.8 with the exception of a handful of fixes. The vast majority of tracks will analyse identically to in 0.8, and your 0.8 .json files are still compatible with 0.9 (you should re-export them).
 * 2026/11/20 - Musiclyse 0.8 - Split the script from a monolithic piece into smaller modules for better reliability. Settings are in their own file. Whisper now detects the language of a song before transcribing lyrics to avoid hallucinations (eg: English being incorrectly transcribed into Welsh gibberish). Improvements in MIDI detection for more accurate music theory discussion on tracks. Timestamp and section labelling rules have been retuned to account for the changes in MIDI detection. Improvements made to how the singer identity stage looks up an artist and song via the Wikipedia RAG database, as well as other singer identity accuracy improvements. The default chatbot now knows the current date (its own knowledge is still limited to Gemma 4's cutoff of circa January 2025), and knows it is running locally rather than in the cloud. This does not apply to custom or game personas. Added /undo command, allowing you to delete the previous question/response and any content shared with it (videos/images/songs/wiki database articles). Improved Wikipedia /lookup capabilities and refined the /lookup-search tool. Implemented some hallucination mitigations for the default persona chat. Removed context limit of 8 images per request; you can now fit in as many as will fit within the context window. Implemented some formatting tweaks in the chat output. Improved the descriptive handling of music videos. Added /memory command to let the default chatbot reminisce about past discussions - use it on your thoughts you wish. /batch now defaults to a /batch folder within your Musiclyse root folder. You can now scan tracks and music videos with a standalone album artwork image via --cover, or where something (eg: a music video) lacks cover artwork, a photo of a vocalist to determine vocalist identity better. Improved chat on question context recognition and recognising the user's language. Will now show at the start of each message when using the custom persona. Implemented safeguards to reduce the likelyhood of chatbot hallucinations (though it can still accept false corrections from a user). Improved the reliability of exports in a number of areas. Fixed some bugs in the genre check relabelling rules.
 * 2026/11/09 - Musiclyse 0.7. Completely overhauled the built in chatbot functionality. It no longer accepts raw .JSON files and now instead relies on .txt export files, which contain the same data in LLM-prompted form, for much better efficiency and fluidity. It should feel a lot less stiff or "drunk" than it did before, and these files contain all of the same descriptive data about tracks. The new default chatbot is really fun and witty; you'll love it. You can now save and load conversations. Unsaved conversation text remains in RAM only, as was the case previously. Now uses Gemma 4 31B as the output LLM. Conversations should feel much more fluid than they did with Muse Glimmer, which sounded sort of drunk. You can now enter /load "" or '' and it will give you a dropdown of tracks you've analysed and exported to select from. Commands have been updated to reflect the overhauled chatbot. Further refined vocalist identity detection. Added a game mode - right now there are 4 games (they're custom LLM prompts that serve specific functions). 3 are different censo from historic contexts (the Brezhnev-era USSR, the US during McCarthyism and the explicit lyric panic of the 1980s) that you can test, while one is a tool designed to tell you if a song would likely be suitable for a pop hit today. Vastly strengthened the singer identity algorithm (it still relies heavily for ambiguous cases on metadata and the wiki database, though). Added MTG-Jamendo model for additional instrument detection details. MOSS-Music now gives additional passes to allow for additional instrument playing style or production details on some tracks. Fixed a number of small bugs. Personas now take a few seconds to be accepted (or declined). I introduced this safety check due to stumbling upon an unintended problem where /persona mode in the rewritten chat was bypassing Gemma's usual safety guardrails on who it would roleplay as. Typing /load ""/'' will now bring down a dropdown menu to make it easier for you to select your song(s). Fixed a problem where certain genres listings were defaulting to scripted examples; specific genre detection should now be better. Exporter scripts now contain more information about the production details of tracks via the listening_details section of .json analysis files. Audio from video files can now be analysed without the need to convert first. Musiclyse now supports video analysis alongside talking about the music of a video! "Thinking..." progress notices in the chat now disappear when the output begins generating. Unneccessary LLM-written changelogs have been removed from the public version, making the file sizes smaller. If you would like a copy with LLM notes for development purposes (under the terms of the MIT license), please contact me at rjdgourley@outlook.com and I'll send them over to you. Integrated the functionality of the export script inside the main script. Added SongFormer for improved section labelling. Timestamps and section labels should now be noticeably more accurate on many tracks. Made BPM fixes that were causing double speed detection on some tracks. Added a license disclaimer on the startup screen. Added a /help menu. You no longer need to start Ollama manually before launching the script - it will open, if a local Ollama server is not already running, when you launch Musiclyse.
@@ -83,7 +83,7 @@ Due to the nature of what it's doing, it's intended to be run on powerful machin
 
 
 
-# Installing Musiclyse 0.9 (macOS)
+# Installing Musiclyse 0.9.1 (macOS)
 
 ## What you need
 
@@ -140,11 +140,11 @@ python3.11 --version
 
 ## 4. Download Musiclyse
 
-Download the latest release from this repository's **Releases** page and unzip it, or clone the repository with `git clone`. Keep all the files together in one folder, for example `~/Documents/Musiclyse 0.9`: the `musiclyse-0.9*.py` files, `install_musiclyse.sh`, `install_songformer.sh`, `requirements.txt`, `musiclyse_style_setup.py` and `musiclyse_jamendo_setup.py`.
+Download the latest release from this repository's **Releases** page and unzip it, or clone the repository with `git clone`. Keep all the files together in one folder, for example `~/Documents/Musiclyse 0.9.1`: the `musiclyse-0.9.1*.py` files, `install_musiclyse.sh`, `install_songformer.sh`, `requirements.txt`, `musiclyse_style_setup.py` and `musiclyse_jamendo_setup.py`.
 
 ## 5. Download the Wikipedia database (recommended)
 
-Musiclyse works without it, but the chat knows far more about artists with it.
+Musiclyse works without it, but the chat knows far more about artists with it, and it can help in vocalist identity detection during song scans.
 
 - [Heavy version](https://github.com/Gourlish/Musiclyse-Wikipedia-Database/releases/tag/music_wiki_heavy-december2026): covers the most; about 13.69 GB once extracted.
 - [Lite version](https://github.com/Gourlish/Musiclyse-Wikipedia-Database/releases/tag/music_wiki_lite-december2026): fewer topics, less storage.
@@ -172,7 +172,7 @@ WIKI_DB_PATH = "music_wiki_lite.db"
 In Terminal, go to the Musiclyse folder (use your own path; keep the quotes if it has spaces) and create a virtual environment there:
 
 ```
-cd ~/Documents/"Musiclyse 0.9"
+cd ~/Documents/"Musiclyse 0.9.1"
 python3.11 -m venv venv
 source venv/bin/activate
 ```
@@ -198,7 +198,7 @@ omnizart download-checkpoints
 ## 9. Start Musiclyse
 
 ```
-python musiclyse-0.9.py
+python musiclyse-0.9.1.py
 ```
 
 When Ollama isn't already running, Musiclyse opens it in a Terminal window of its own, behind Musiclyse's window (if macOS asks whether Terminal may control Terminal, allow it). Leave that window open while you use Musiclyse; Ollama stops, and the window closes, when you leave Musiclyse. `OLLAMA_LAUNCH_MODE` in the settings file has other choices, such as keeping Ollama running after you leave, or keeping a log. Type `/check` to check the set-up (Ollama, the chat model, ffmpeg, the Wikipedia database and the analysis models), and `/help` for the commands.
@@ -206,14 +206,14 @@ When Ollama isn't already running, Musiclyse opens it in a Terminal window of it
 Each time you come back to it later, open Terminal and run:
 
 ```
-cd ~/Documents/"Musiclyse 0.9"
+cd ~/Documents/"Musiclyse 0.9.1"
 source venv/bin/activate
-python musiclyse-0.9.py
+python musiclyse-0.9.1.py
 ```
 
-## Moving from Musiclyse 0.8
+## Moving from Musiclyse 0.9
 
-Install 0.9 in a new folder as above, then copy these across from your 0.8 folder: `saved-songs`, `saved-audio`, `video-analysis`, `chats`, `memories.json` and your `musiclyse-my-settings.py` (if you have them), plus the Wikipedia database. Start Musiclyse and run `/songexport --all` once, so every song's export is written by the new version.
+Install 0.9.1 in a new folder as above, then copy these across from your 0.8 folder: `saved-songs`, `saved-audio`, `video-analysis`, `chats`, `memories.json` and your `musiclyse-my-settings.py` (if you have them), plus the Wikipedia database. Start Musiclyse and run `/songexport --all` once, so every song's export is written by the new version.
 
 ## If something goes wrong
 
@@ -226,7 +226,7 @@ Install 0.9 in a new folder as above, then copy these across from your 0.8 folde
 
 
 
-# Commands in Musiclyse 0.9
+# Commands in Musiclyse 0.9.1
 
 Type `/help` in Musiclyse for the same list. Reanalysing is one file at a time: to analyse a whole folder again, delete its saves and run the batch command on it. Paths and names go in quotes; `""` opens a menu wherever a name is expected. Some of the commands also take `--help`. Some of the commands will work only before a user prompt message; others will work after too.
 
@@ -234,13 +234,14 @@ Type `/help` in Musiclyse for the same list. Reanalysing is one file at a time: 
 
 | Command | What it does |
 |---|---|
-| `/songanalyse "song.m4a"` | Analyse one track (audio or video file) into `saved-songs/`. A track already saved is skipped. |
-| `/songreanalyse "song.m4a"` or `"name"` | Analyse it again and replace the save: a file, or a saved song by name (`""` for a menu), from its original file. One song at a time. |
-| `/songbatch [folder]` | Analyse every audio file in a folder, one at a time, skipping saved ones (default: the `songbatch` folder, if there is one). |
-| `/songexport` | Export saves for the chat into `saved-songs/llm-ready/`: only new or changed ones . |
+| `/songanalyse "song.m4a"` | Analyse one track (audio or video file) into `saved-songs/`. A track already saved is skipped. A song file whose tags hold no usable lyrics gets a warning first (adding them usually makes the scan quicker and more accurate); **Y** or **Return** goes ahead, **N** or **Esc** cancels. (0.9.1) |
+| `/songreanalyse "song.m4a"` or `"name"` | Analyse it again and replace the save: a file, or a saved song by name (`""` for a menu), from its original file. One song at a time; the same lyrics warning as `/songanalyse`. (0.9) |
+| `/songbatch [folder]` | Analyse every audio file in a folder, one at a time, skipping saved ones (default: the `songbatch` folder). Lists any songs it will scan without usable lyrics in their tags and asks once before starting. (0.9.1) |
+| `/songexport` | Export saves for the chat into `saved-songs/llm-ready/`: only new or changed ones (added in 0.9). |
 | `/songexport --all` | Export every save again (do this once after installing a new version). |
 | `/songexport ""` | Choose songs to export from a menu. |
-| `/songload "Artist - Title" [question]` | Load a song and ask straight away; several names load several songs. `""` opens a menu. The names can also come after your question: `Who wrote this? /songload "Artist - Title"`. |
+| `/songload "Artist - Title" [question]` | Load a song and ask straight away; several names load several songs. `""` opens a menu. |
+| `/songformer` | SongFormer tools (setup check, self-test, compare), when SongFormer is installed. |
 
 **Options for a single analysis** (not batches):
 
@@ -248,9 +249,9 @@ Type `/help` in Musiclyse for the same list. Reanalysing is one file at a time: 
 |---|---|
 | `--cover "image"` | An image to use as the cover. |
 | `--photo "image"` | A photo of the artist (for a group, the lead singer), used only to help work out who sings. |
-| `--language fr` | The language the lyrics are sung in, when Whisper gets it wrong. A code (`fr`), an English name (`French`) or the language's own name (`Français`); capitals and accents don't matter. |
+| `--language fr` | The language the lyrics are sung in, when Whisper gets it wrong. A code (`fr`), an English name (`French`) or the language's own name (`Français`); capitals and accents don't matter. (0.9) |
 
-**Export options:** `--level brief | standard | plus | high | full` (how much detail; `plus` is a good everyday choice), `--wiki` (add Wikipedia background), `--combine "file.txt"` (several songs in one file, with a side-by-side comparison; load it with `/songload`), `--all`. `/songexport --help` lists every option.
+**Export options:** `--level brief | standard | plus | high | full` (how much detail; `plus` is a good everyday choice), `--wiki` (add Wikipedia background), `--all`.
 
 ## Recordings that aren't songs (new in 0.9)
 
@@ -258,9 +259,9 @@ Type `/help` in Musiclyse for the same list. Reanalysing is one file at a time: 
 |---|---|
 | `/audioanalyse "file"` | Transcribe and describe one recording (talk, interview, podcast, a video's soundtrack) into `saved-audio/`. Takes `--language`. |
 | `/audioreanalyse "file"` or `"name"` | Analyse it again (`""` for a menu). One recording at a time. |
-| `/audiobatch [folder]` | Every audio or video file in a folder (default: the `audiobatch` folder, if there is one). |
+| `/audiobatch [folder]` | Every audio or video file in a folder (default: the `audiobatch` folder). |
 | `/audioexport` | Export analyses for the chat: only new or changed ones, or `--all`. |
-| `/audioload "name" ["name 2" …] [question]` | Load one or several recordings to chat about. Like `/songload`, it can also come after your question. |
+| `/audioload "name" ["name 2" …] [question]` | Load one or several recordings to chat about. |
 
 ## Videos (new in 0.9)
 
@@ -273,10 +274,10 @@ Type `/help` in Musiclyse for the same list. Reanalysing is one file at a time: 
 | Command | What it does |
 |---|---|
 | `--fps 2`, `--name "My video"` | Common analyse options; `/silentvideoanalyse --help` lists all. Analyses can be stopped and resumed. |
-| `/frame "video" 0:37 [question]` | Attach the still nearest a time. A number (`12`) picks a frame; a letter (`B`, or `"Person B"`) up to three stills of Person B. |
+| `/frame "video" 0:37 [question]` | Attach the still nearest a time. A number (`12`) picks a frame; a letter (`B`) up to three stills of Person B. |
 | `/videostills "video"` | Save and open a contact sheet of the stills the chat sees. |
-| `/stills 24` | Videos loaded from now on come with that many stills (0 up to `VIDEO_CHAT_MAX_STILLS`, 256 unless you change it); with videos already loaded, it adds the stills each is missing. `/stills` shows the number, `/stills default` goes back to the settings. |
-| `--stills 24` | Added to a video load command: that many stills for that load only, e.g. `/silentvideoload "video" --stills 24`. |
+| `/stills 24` | Videos loaded from now on come with that many stills (0–256); with videos already loaded, it adds the stills each is missing. `/stills` shows the number, `/stills default` goes back to the settings. (0.9) |
+| `--stills 24` | Added to a video load command: that many stills for that load only, e.g. `/silentvideoload "video" --stills 24`. (0.9) |
 | `/videoframe "video" 0:37`, `/videoembed "video"`, `/videostrip "video"` | Report tools: show a frame, embed older images, write a text-only copy. A video's name or its report's path; `""` opens a menu. |
 
 Videos can't be used in games.
@@ -286,29 +287,28 @@ Videos can't be used in games.
 | Command | What it does |
 |---|---|
 | *(any message)* | Ask about what's loaded. Drag in an image, or type its path or web address, in any message. |
-| `/lookup` | Added to a message: background from the local Wikipedia database. Asking again about an article already in the conversation adds only what it doesn't have yet. |
-| `/lookup-search "Title"` | Add Wikipedia articles by title: each phrase opens a menu of the titles that contain it. |
-| `/lookup-full-search "Title"` | As `/lookup-search`, but adds each article whole (**f** in a `/lookup-search` menu does the same for the highlighted title). |
-| `/lookup-full` | As `/lookup`, but adds its articles whole. Not recommended: up to six whole articles can fill much of the context window. |
+| `/lookup` | Added to a message: background from the local Wikipedia database. Asking again about an article already in the conversation adds only what it doesn't have yet. (0.9) |
+| `/lookup-search "Title"` | Add Wikipedia articles by title. |
+| `/lookup-full-search "Title"` | As `/lookup-search`, but adds each article whole (**f** in a `/lookup-search` menu does the same). |
+| `/lookup-full` | As `/lookup`, but adds whole articles. Not recommended: they can fill much of the context window and slow replies. |
 | `/think` | Let the model think before answering. |
-| `/deeptalk` | Added to a message: one long, continuous answer (a story, an essay …), written in parts. Say how long, e.g. "write a 10,000 word story". Keeps the current character's voice; not in games. A refusal, a short answer or a question back comes once, as the whole answer.  With a custom character, the piece keeps its voice, opinions and limits: prose without headings, lists or beat grids unless you ask for them. |
+| `/deeptalk` | Added to a message: one long, continuous answer (a story, an essay …), written in parts. Say how long, e.g. "write a 10,000 word story". Keeps the current character's voice; not in games. A refusal, a short answer or a question back comes once, as the whole answer. (0.9) With a custom character, the piece keeps its voice, opinions and limits: prose without headings, lists or beat grids unless you ask for them. |
 | `/quiet` | Added to `/songload` or `/audioload`: load without a reply. |
-| `/undo` | Remove your last message and everything it added. |
-| `/again` | A new reply to your last message: the last reply and everything it added are discarded and your message is sent again (an analysis or export isn't repeated). |
+| `/undo` | Remove your last message and everything it added. The first `/undo` of a session asks before going ahead, because redrawing the window clears everything in it from before Musiclyse started. (0.9.1) |
 | `/clear` | Clear the conversation, keep what's loaded (typed on its own). |
 | `/clearall` | Clear everything (typed on its own). |
-| `/chatsave [name]` | Save the conversation (with its songs, recordings, videos and images) to `chats/`. Without a name it updates the conversation's save, or makes one named with the date and time. |
+| `/chatsave [name]` | Save the conversation (with its songs, recordings, videos and images) to `chats/`. |
 | `/chatload` | Resume a saved conversation from a menu. |
-| `/memory [topic]` | Save a short memory for future chats (shown first to keep, edit or cancel). The default persona and each saved persona have their own memories. |
+| `/memory [topic]` | Save a short memory for future chats (shown first to keep, edit or cancel). |
 | `/memory list` | Read or delete your saved memories. |
 | `/memory on` | Bring saved memories into new conversations. |
 | `/memory off` | Stop bringing them in (they're kept). |
-| `/memory status` | Whether memories are on for the default persona, or for the saved persona you're using. |
-| `/memory check` | The memory setting of the default persona and every saved persona, in a list: **Enter** turns one on or off. |
+| `/again` | A new reply to your last message: the last reply and everything it added are discarded and your message is sent again (an analysis or export isn't repeated). (0.9) |
 | `/help` | The full command list. |
-| `/exit` or `/quit` | Leave Musiclyse (typed on its own). Plain `exit` or `quit` only tells you this. |
+| `/about` | Show the start-up header again (version, credits and links). (0.9.1) |
+| `/exit` or `/quit` | Leave Musiclyse (typed on its own). |
 
-**Keys** : **Ctrl-C** stops a reply, a load or an analysis and puts your message back on the line to send again or edit (nothing from it stays in the conversation); at the **You:** prompt itself it quits. **Ctrl-D** clears the line you're typing. **Up** and **Down** go back through the lines you sent. **Tab** completes command names and, inside quotes, the names of songs, recordings and videos.
+**Keys** (0.9): **Ctrl-C** stops a reply, a load or an analysis and puts your message back on the line to send again or edit (nothing from it stays in the conversation); at an empty prompt it quits. **Ctrl-D** clears the line you're typing. **Tab** completes command names and, inside quotes, the names of songs, recordings and videos.
 
 ## Finding and hearing your songs (new in 0.9)
 
@@ -325,13 +325,21 @@ Videos can't be used in games.
 
 | Command | What it does |
 |---|---|
-| `/persona description` | The chat becomes that character (checked first by the default assistant). `/persona reset` goes back. `/persona ""` opens your saved characters, as `/personaload` does. |
-| `/personasave` | Save the current text character under a name you choose (not in games); its replies are then labelled with that name. `/personasave "Captain"` saves it as Captain straight away. A saved character can't be called "Default persona". |
-| `/personaload` | Menu of saved characters, A to Z: **Enter** loads, **d** deletes, **e** renames, **p** shows and edits the description. Starts a fresh conversation. |
+| `/persona description` | The chat becomes that character (checked first by the default assistant). `/persona reset` goes back; `/persona` on its own says which character is on and whether it has a picture. |
+| `/image-persona "image"` | Straight after a character is approved, before you send anything: one picture of how the character looks. The picture is checked first (one person or character, nothing explicit, a human who looks 18 or over); a declined one can be replaced. The picture gives looks and outfit; the description decides everything else. (0.9.1) |
+| `/personasave ["name"]` | Save the current character (with its picture, if it has one) under that name, or a name it asks for (not in games); its replies are then labelled with that name. (0.9; pictures 0.9.1) |
+| `/personaload` | Menu of saved characters: **Enter** loads, **d** deletes, **e** renames, **p** shows and edits the description. Characters with a picture are marked "(image based persona)" and their picture is checked again. Starts a fresh conversation. (0.9) |
 | `/game` | Play one of the built-in characters. `/game-exit` leaves it. |
 
+## Tools outside the chat
 
-# User configurable settings flags in Musiclyse 0.9
+| Command | What it does |
+|---|---|
+| `python musiclyse-0.9.1-compare.py "before" "after"` | Compare two folders of exports (for example, your songs exported by two versions) and print what changed, section by section. `-o report.txt` saves the report; `--words` marks the changed words within a line; `--only "text"` compares only matching files. Changes nothing. (0.9.1) |
+
+
+
+# User configurable settings flags in Musiclyse 0.9.1
 
 These are the user configurable flags in Musiclyse 0.9. These are in the settings script file. The developer flags are in their own script and should not be altered by ordinary users.
 
@@ -339,9 +347,9 @@ These are the user configurable flags in Musiclyse 0.9. These are in the setting
 
 | Usage | Description |
 |---|---|
-| `python musiclyse-0.9.py` | Start the chat. |
-| `python musiclyse-0.9.py "saved-songs/llm-ready/plus-no-wiki/Artist - Title.txt"` | Start with an export already loaded. An audio file given here is not analysed: a note says to use `/songanalyse`. |
-| `python musiclyse-0.9-export.py [files or folder] [options]` | The exporter: turns saved `.json` song analyses into `.txt` exports for chatting. `/songexport` runs it from inside the chat, and it can also be run outside Musiclyse (see **Export options**). |
+| `python musiclyse-0.9.1.py` | Start the chat. |
+| `python musiclyse-0.9.1.py "saved-songs/llm-ready/plus-no-wiki/Artist - Title.txt"` | Start with an export already loaded. An audio file given here is not analysed: a note says to use `/songanalyse`. |
+| `python musiclyse-0.9.1-export.py [files or folder] [options]` | The exporter: turns saved `.json` song analyses into `.txt` exports for chatting. `/songexport` runs it from inside the chat, and it can also be run outside Musiclyse (see **Export options**). |
 | `--batch-one`, `--batch-one-analyze`, `--batch-one-finish`, `--audio-one`, `--video-one`, `--omnizart-prefetch` | Internal: the separate processes the analyses and batches run in. Not normal start-up options. |
 
 ## In-chat commands
@@ -349,11 +357,11 @@ These are the user configurable flags in Musiclyse 0.9. These are in the setting
 | Command | Description |
 |---|---|
 | **Songs** | |
-| `/songanalyse <audio file>` | Analyse one track (audio or video file) and save it to `saved-songs/`; skipped if already saved. |
-| `/songreanalyse <audio file or "name">` | Analyse it again, replacing its save: a file, or a saved song by name (empty quotes: a menu), analysed from its original file. One song at a time: a folder is refused. |
+| `/songanalyse <audio file>` | Analyse one track (audio or video file) and save it to `saved-songs/`; skipped if already saved. Before scanning a song file (not a video) whose tags hold no usable lyrics, it says that adding them first usually makes the scan quicker and more accurate, and waits for a key: Y or Return goes ahead, N or Esc cancels (`SONG_LYRICS_TAG_WARNING`). |
+| `/songreanalyse <audio file or "name">` | Analyse it again, replacing its save: a file, or a saved song by name (empty quotes: a menu), analysed from its original file. One song at a time: a folder is refused. The same lyrics warning as `/songanalyse`. |
 | `--cover "image"` / `--photo "image"` | Add to `/songanalyse`, `/songreanalyse` or `/musicvideoanalyse` (one track at a time): an image to use as the cover, or a photo of the artist to help work out who sings (the photo isn't saved). |
 | `--language fr` | Add to `/songanalyse`, `/songreanalyse`, `/musicvideoanalyse`, `/audioanalyse`, `/audioreanalyse` or `/audiovideoanalyse` (not the batches): the language Whisper hears — a code (`fr`), English name (`French`) or the language's own name (`Français`). Capitals and accents don't matter. |
-| `/songbatch [folder]` | Analyse every audio file in a folder (skips saved ones); with no folder, the `songbatch` folder beside the script. |
+| `/songbatch [folder]` | Analyse every audio file in a folder (skips saved ones); with no folder, the `songbatch` folder beside the script. Before starting, it lists the songs it will scan whose tags hold no usable lyrics and asks once whether to go ahead (`SONG_BATCH_LYRICS_TAG_WARNING`). |
 | `/songexport [files or folder] [options] [--all]` | Export saves for chatting. No path: the saves not yet exported, or changed since (`--all`: every one). Empty quotes choose songs from a menu; `/songexport --help` lists the options. |
 | `/songload "Artist - Title" ["Artist 2 - Title 2" …] [question]` | Load one or several exports (or a combined export) to chat about; `/songload ""` opens a menu. It can also come later in a line, after the question, with the names in quotes. |
 | `/songfind [key K] [tempo T] [genre G] [style S] [year Y] [artist A] [title T] [album A] [words]` | Find saved songs by any mix of these (`key "F# minor"`, `F#m` or `Gb`; `tempo 120` means within 3 BPM, `70-80` a range, and half or double time counts; `year 1976`, `1980-1989`, `1980s` or `80s`; words on their own are looked for in the artist, title and album; `genre` is the genre the chat has for the song -- its export's Style line, or what the exporter would write for a song not exported yet -- and `style` the style model's finer styles). The matches open in a menu with each song's key, tempo, genre and year; choosing one puts `/songload "…"` on the line, or `/songexport` for a song not exported yet. Nothing goes into the conversation. |
@@ -390,21 +398,23 @@ These are the user configurable flags in Musiclyse 0.9. These are in the setting
 | `/memory status` | Whether memories are on for the default persona, or for the saved persona in use. |
 | `/memory check` | The memory setting of the default persona and every saved persona, with how many memories each has, in a list (Enter turns one on or off). |
 | `/clear` / `/clearall` | Clear the conversation (loaded exports kept) / clear everything. Each on its own: with anything after it, nothing is cleared. |
-| `/undo` | Remove your last message and everything it added; repeat to go further back. |
+| `/undo` | Remove your last message and everything it added; repeat to go further back. The first `/undo` of a session asks first, because redrawing the window clears everything in it from before Musiclyse started: Y or Return goes ahead, N or Esc goes back with nothing undone (`UNDO_FIRST_WARNING`). |
 | `/again` | A new reply to your last message: the last reply and everything it added are removed (as `/undo` does) and the message is sent again exactly as typed. The old reply stays on the screen but is gone from the conversation and from saved chats. It never runs an analysis or an export again. |
 | `/chatsave [name]` / `/chatload [name]` | Save the conversation to `chats/` (songs, recordings, videos, images and the transcript; without a name, update its current save or make one named with the date and time) / resume one (alone: a menu). |
 | Images | Drag an image file into the window (or type its path or web address) in any prompt to show it to the chat. |
 | **Characters and games** | |
-| `/persona <description>` / `/persona reset` | Chat as a custom character (checked by the default assistant first) / return to the default assistant. `/persona ""` opens the saved personas, as `/personaload` does. |
-| `/personasave ["name"]` | Save the current text persona: under that name straight away, or under a name it asks for. "Default persona" can't be used. |
-| `/personaload` | Choose a saved persona from a menu, A to Z: Enter loads, `d` deletes (with its memories), `e` renames, `p` shows or edits the prompt. Not in games. |
+| `/persona <description>` / `/persona reset` | Chat as a custom character (checked by the default assistant first) / return to the default assistant. `/persona ""` opens the saved personas, as `/personaload` does; `/persona` on its own shows the current persona and whether it has a picture. |
+| `/image-persona "image"` | On the first line after a custom persona is approved, before anything is sent: a picture of how the character looks (a path or web address). The picture is checked first: it is declined if it is explicit, if the chat wouldn't engage with it in an ordinary conversation, if it doesn't show one person or character, or if it shows a real or drawn human who doesn't look 18 or over; a declined picture can be replaced until the first message. The picture gives looks and outfit only; the description decides everything else. |
+| `/personasave ["name"]` | Save the current persona, with its picture if it has one: under that name straight away, or under a name it asks for. "Default persona" can't be used. |
+| `/personaload` | Choose a saved persona from a menu, A to Z: Enter loads, `d` deletes (with its memories), `e` renames, `p` shows or edits the prompt. Personas with a picture are marked "(image based persona)", and their description and picture are checked again before loading. Not in games. |
 | `/game` / `/game-exit` | Play a game with a built-in character / leave it (clears everything). |
 | **Other** | |
 | `/library` | Statistics on what has been analysed and exported: songs (and those not exported yet), recordings, videos, and the spread of keys, tempos, genres, styles and decades. On screen only. |
 | `/check` | A report on Musiclyse's set-up: Ollama and the chat model, the context window, image costs, ffmpeg, afplay, the Wikipedia database and its index, the analysis models, the folders. Changes nothing. |
 | `/sessionsettings`, `/sessionsettings NAME True|False`, `/sessionsettings reset` | Switch some on/off settings for this session only: a menu (Enter switches one), one by name, or all back to the settings files' values. Only settings that take effect at once and don't touch the analysis, the exports, the persona or the prompts are offered. The settings files are never written. |
 | `/help` | Show the list of commands. |
-| `/debug` | Show the last message sent to the chat model (for development). |
+| `/about` | Show the start-up header again (the logo, version, credits and links), without the command list. |
+| `/debug` | Show the last message sent to the chat model (for development). `/debug memory` shows the memory notes in the conversation and what the last own-view check found. |
 | `/wikidelete …`, `/songformer …` | Only when `WIKI_DELETE_COMMAND` / `SONGFORMER_SLASH_COMMAND` is `True` (off by default). |
 | `/exit` or `/quit` | Leave Musiclyse (typed on its own; plain `exit` or `quit` only says so). |
 
@@ -442,7 +452,7 @@ Commands are typed at the start of a line and on their own unless their descript
 
 Further options (`--model`, `--endpoint`, `--max-side`, `--scene-threshold`, `--max-frames`, `--num-ctx`, `--reply-tokens`, `--keep-alive`, `--output-root`) are listed by `/silentvideoanalyse --help`.
 
-## User settings (`musiclyse-0.9-settings.py`)
+## User settings (`musiclyse-0.9.1-settings.py`)
 
 Grouped as in the settings file.
 
@@ -466,7 +476,7 @@ Grouped as in the settings file.
 | `OLLAMA_MODEL` | `"gemma4:31b"` | Or "gemma4:26b" as an alternative |
 | `OLLAMA_INTERACTIVE_KEEP_ALIVE` | `"30m"` | How long Ollama keeps the chat model in memory after each chat reply (Ollama's keep_alive, such as "30m"). None: Ollama's own default. |
 | `UNLOAD_CHAT_MODEL_ON_EXIT` | `True` | Leaving Musiclyse, however it is left, asks Ollama to unload the chat model at once, instead of keeping it in memory for OLLAMA_INTERACTIVE_KEEP_ALIVE after the last reply. False: the chat model stays loaded for that time. |
-| `OLLAMA_LAUNCH_MODE` | `"window_closes"` | How Musiclyse starts Ollama when none is running at startup. Each choice says whether Ollama is shown, whether its output is saved, and whether it stops when Musiclyse ends. "off": Musiclyse doesn't start Ollama: you start it yourself; "background": hidden; nothing saved; stopped when Musiclyse ends; "background_log": hidden, with its output (what an Ollama window shows) saved in OLLAMA_LAUNCH_LOG (logs/ollama.log next to this script), started afresh each launch; stopped when Musiclyse ends; "log_window": hidden, with that log shown live in its own Terminal window; Ollama stops and the window closes when Musiclyse ends; "window": Ollama runs in its own Terminal window, like starting it by hand; nothing saved; left running after Musiclyse ends (close the window to stop it); "window_closes": Ollama runs in its own Terminal window; nothing saved; it stops and the window closes when Musiclyse ends (the default); "window_log": Ollama runs in its own Terminal window, and what it shows is also saved in OLLAMA_LAUNCH_LOG, started afresh each launch; left running after Musiclyse ends (close the window to stop it). An Ollama that is already running (one you started, the Ollama app, or one left from an earlier session) is used as it is, and this setting doesn't apply. The window modes are for macOS; elsewhere "window_closes" acts as "background" and the others as "background_log". "window" gives the behaviour of earlier versions. An override file next to this script, named after it with "-ollama-override.py" in place of ".py" (musiclyse-0.9-ollama-override.py), can set this and OLLAMA_LOG_WINDOW instead. |
+| `OLLAMA_LAUNCH_MODE` | `"window_closes"` | How Musiclyse starts Ollama when none is running at startup. Each choice says whether Ollama is shown, whether its output is saved, and whether it stops when Musiclyse ends. "off": Musiclyse doesn't start Ollama: you start it yourself; "background": hidden; nothing saved; stopped when Musiclyse ends; "background_log": hidden, with its output (what an Ollama window shows) saved in OLLAMA_LAUNCH_LOG (logs/ollama.log next to this script), started afresh each launch; stopped when Musiclyse ends; "log_window": hidden, with that log shown live in its own Terminal window; Ollama stops and the window closes when Musiclyse ends; "window": Ollama runs in its own Terminal window, like starting it by hand; nothing saved; left running after Musiclyse ends (close the window to stop it); "window_closes": Ollama runs in its own Terminal window; nothing saved; it stops and the window closes when Musiclyse ends (the default); "window_log": Ollama runs in its own Terminal window, and what it shows is also saved in OLLAMA_LAUNCH_LOG, started afresh each launch; left running after Musiclyse ends (close the window to stop it). An Ollama that is already running (one you started, the Ollama app, or one left from an earlier session) is used as it is, and this setting doesn't apply. The window modes are for macOS; elsewhere "window_closes" acts as "background" and the others as "background_log". "window" gives the behaviour of earlier versions. An override file next to this script, named after it with "-ollama-override.py" in place of ".py" (musiclyse-0.9.1-ollama-override.py), can set this and OLLAMA_LOG_WINDOW instead. |
 | `OLLAMA_LAUNCH_ENV` | `{ "OLLAMA_FLASH_ATTENTION": "1", "LLAMA_ARG_…` | The settings Ollama is started with (the same as starting it by hand with these variables). Prompt cache off and 4 checkpoints only change what the engine keeps in memory for reuse, not what the model writes. |
 | `OLLAMA_LAUNCH_LOG` | `"logs/ollama.log"` | The log for "background_log", "log_window" and "window_log". A relative path is inside the folder this script is in (next to saved-songs), so the default is logs/ollama.log there. |
 | `OLLAMA_LOG_WINDOW` | `"behind"` | Where the Terminal window of "log_window", "window_closes" or "window_log" goes when it opens: "behind" Musiclyse's window, or "minimized" into the Dock (click it there to watch). Any other value counts as "behind". "window" doesn't use this setting. |
@@ -497,8 +507,9 @@ Grouped as in the settings file.
 | `CLEAR_FLAG` | `"/clear"` | Wipe the conversation; loaded exports and looked-up background are resent |
 | `CLEAR_ALL_FLAG` | `"/clearall"` | Wipe everything, including loaded exports and looked-up background |
 | `PERSONA_FLAG` | `"/persona"` | Set / show / reset the chat's custom character |
-| `PERSONA_SAVE_FLAG` | `"/personasave"` | Save the current text persona under a name (PERSONA_SAVE_COMMANDS) |
+| `PERSONA_SAVE_FLAG` | `"/personasave"` | Save the current persona (with its picture, if it has one) under a name (PERSONA_SAVE_COMMANDS) |
 | `PERSONA_LOAD_FLAG` | `"/personaload"` | Choose a saved persona from a menu (PERSONA_SAVE_COMMANDS) |
+| `IMAGE_PERSONA_FLAG` | `"/image-persona"` | The name of the /image-persona command: give a just-approved custom persona a picture (IMAGE_PERSONA_COMMAND). |
 | `MUSICVIDEO_ANALYSE_FLAG` | `"/musicvideoanalyse"` | Music videos: the song and the pictures analysed from one file, and loaded together (MUSICVIDEO_COMMANDS, section 21) |
 | `MUSICVIDEO_LOAD_FLAG` | `"/musicvideoload"` | The name of the /musicvideoload command. |
 | `SILENTVIDEO_ANALYSE_FLAG` | `"/silentvideoanalyse"` | A video's pictures on their own (without its sound) are analysed with /silentvideoanalyse and loaded with /silentvideoload (0.8: /videoanalyse and /videoload; see COMMAND_OLD_NAMES). /videoframe, /videoembed, /videostrip and /frame work on any video's report and keep their names. |
@@ -516,11 +527,13 @@ Grouped as in the settings file.
 | `EXPORT_FLAG` | `"/songexport"` | Turn song saves into .txt exports for the chat (EXPORT_COMMAND) |
 | `SONGFORMER_FLAG` | `"/songformer"` | SongFormer's own tools (SONGFORMER_SLASH_COMMAND, section 13) |
 | `HELP_FLAG` | `"/help"` | List every command (HELP_COMMAND) |
+| `ABOUT_FLAG` | `"/about"` | The name of the /about command: show the start-up header again (ABOUT_COMMAND). |
 | `COMMAND_OLD_NAMES` | `"message"` | What a command's name before 0.9 does -- the song commands' /analyse, /reanalyse, /batch, /export and /load, and the video commands' /videoanalyse and /videoload: "message": nothing runs, and a message gives the name the command has now; True: the command runs, with a note (once a session) giving its name now; False: only the names above work. An old name that is a command's name now (one you set above) is left as it is. |
 | `COMMAND_LIST_GROUPED` | `True` | The command list (at start-up and with /help) puts its lines under headings: songs, audio, silent videos, music videos, any video, chat, characters and games, and other. False gives 0.8's list, in its order (with the 0.9 names, and the audio commands after the video ones). |
 | `SILENTVIDEO_MENU_NOTE` | `True` | The menu /silentvideoload "" opens says at its top that videos loaded with it come without their sound (no audio or music). False: no such note. |
 | `PERSONA_CONFIRM_FULL` | `True` | The "Persona set to:" confirmation shows the whole description you typed (False: only its first 160 characters / first line). |
 | `HELP_COMMAND` | `True` | /help, typed on its own, lists every command (the start-up list). False: no /help command (the list is still shown at start-up). |
+| `ABOUT_COMMAND` | `True` | /about, typed on its own, shows the start-up header again (the logo, version, credits and links), without the command list; it is listed by /help. False: no /about command. |
 | `GAME_FLAG` | `"/game"` | Choose a game (a built-in character) from a menu |
 | `GAME_EXIT_FLAG` | `"/game-exit"` | Leave the game (clears everything) for the default chat |
 | `QUIET_FLAG` | `"/quiet"` | Add to a /songload or /audioload to load without a reply |
@@ -540,6 +553,7 @@ Grouped as in the settings file.
 | `STORY_NAMES_CHECK` | `True` | STORY_NAMES_CHECK (with DEEPTALK_PLAN): when the plan's cast uses a name in STORY_STOCK_NAMES (a first name or a surname, whole words, any case) that the conversation hasn't already used, one hidden message asks for just those characters to be renamed, before any of the story is written. False: no such check. |
 | `STORY_STOCK_NAMES` | `["Elara", "Thorne", "Vance", "Kaelen", "Kael…` | STORY_NAMES_CHECK (with DEEPTALK_PLAN): when the plan's cast uses a name in STORY_STOCK_NAMES (a first name or a surname, whole words, any case) that the conversation hasn't already used, one hidden message asks for just those characters to be renamed, before any of the story is written. False: no such check. |
 | `STORY_NAMES_NOTE` | `True` | STORY_NAMES_NOTE: a request for a story that isn't planned (an ordinary reply, or a /deeptalk piece written in one reply or without DEEPTALK_PLAN) gets a short note on the same lines about made-up characters' names, added to that message only (never to the system prompt; not in games). False: no such note. |
+| `STORY_HABIT_NAMES` | `["Elias", "Leo"]` | Real names the chat model tends to reach for by habit; the note on made-up characters' names asks for them only where one genuinely fits the time and place. |
 | `DEEPTALK_STOP_ON_SHORT_PART` | `True` | A part far shorter than it was asked for (under DEEPTALK_SHORT_PART_SHARE of it: a refusal, a one-line answer, a question back) is the answer -- no more parts are asked for. Each False: that check isn't made, and the answer goes on to its next parts. |
 | `DEEPTALK_STOP_ON_REPEAT` | `True` | A later part whose opening mostly repeats the parts before it isn't shown or kept, and no more parts are asked for (a refrain or a callback in a story isn't enough). Each False: that check isn't made, and the answer goes on to its next parts. |
 | `DEEPTALK_REPEAT_LOOKS_FURTHER` | `True` | DEEPTALK_REPEAT_LOOKS_FURTHER: when a later /deeptalk part's opening repeats what came before, it is held back until it either goes on with something new -- a part that begins by going over the end of the last one, then carries on: the whole part is shown, as without DEEPTALK_STOP_ON_REPEAT -- or ends still repeating (then it isn't shown or kept, and the answer ends there). False: the opening alone decides, so a part that only begins by repeating is stopped. |
@@ -567,7 +581,6 @@ Grouped as in the settings file.
 | `SIMILAR_FLAG` | `"/similar"` | The name of the /similar command. |
 | `LIBRARY_COMMAND` | `True` | /library: statistics on what has been analysed and exported (on screen only). Each False turns it off: the command doesn't exist, Tab doesn't complete Musiclyse's commands or names, and with TYPE_AHEAD_NO_KEY_ICON False macOS Terminal may show its key icon while Musiclyse is busy. |
 | `LIBRARY_FLAG` | `"/library"` | The name of the /library command. |
-| `REVIEW_FIXES_PRE27` | `True` | Fixes to the commands above: Ctrl-C while /check, /library, /songfind, /similar, /sessionsettings or /play is working stops that command and comes back to the prompt (before, it ended Musiclyse); a music video whose song save was deleted counts as a music video in /library and /play (not as a silent one); /sessionsettings says which names aren't settings at all; /check names the folders without saying they're beside the scripts (they're where Musiclyse was started); /similar with words after the song's quoted name says only the name goes there; and the /songexport line /songfind and /similar put on the prompt is quoted so any name works. False: none of these fixes. Each False turns that change off; what happens then is given in its note. |
 | `PLAY_MENU_TO_PROMPT` | `True` | /play "" (or a name that matches several things), with no start time or section: the thing chosen from the menu goes on the prompt as /play "name", ready for a start time (and seconds) or a section, instead of playing from the start at once. Each False turns that change off; what happens then is given in its note. |
 | `TOOLS_CHAT_GENRES` | `True` | /songfind, /similar and /library use each song's genre as the chat has it: the Style line of its export, or, for a song not exported yet, the genre the exporter would give it (worked out with the exporter's own code, read-only). Before, they used the style model's raw reading, which the analysis's checks can overrule. "style" still searches the style model's finer styles. Each False turns that change off; what happens then is given in its note. |
 | `CHAT_HOWTO_NEW_COMMANDS` | `True` | The default chat's notes on how to use Musiclyse (used only when you ask how the software works) also describe /again, /songfind, /similar, /play, /library, /check, /sessionsettings and Tab completion. Nothing else in its instructions changes, and custom characters and games don't get the notes. False: the notes don't describe them. Each False turns that change off; what happens then is given in its note. |
@@ -584,7 +597,7 @@ Grouped as in the settings file.
 | `ANALYSIS_CHILD_QUIET_CTRL_C` | `True` | Ctrl-C during a song analysis stops its child process without printing a traceback (the stop message is shown either way). False: the traceback is printed too. Each False turns that change off; what happens then is given in its note. |
 | `PERSONA_LABEL_NAMES` | `True` | A custom persona's replies are labelled "Musiclyse (name)" while its description is saved (from the moment /personasave saves it), else "Musiclyse (unsaved custom persona)"; only the screen changes. False: every custom persona's replies are labelled with CHAT_PERSONA_SPEAKER. Each False turns that change off; what happens then is given in its note. |
 | `UNDO_KEEPS_EARLIER_WINDOW` | `True` | UNDO_KEEPS_EARLIER_WINDOW: when /undo redraws the window (UNDO_REDRAWS_SCREEN), the text from before the last /clear, /clearall, /chatload, persona or game change is shown again above the conversation, so only the turn undone disappears. False: the redraw shows the current conversation only. |
-| `PERSONA_MEMORIES` | `True` | PERSONA_MEMORIES: each saved custom persona (one whose replies are labelled "Musiclyse (name)") keeps memories of its own, as the default chat does: /memory saves one, /memory list reads or deletes them, /memory on and off switch them for that persona only, and its new conversations get them as a note. They're kept under its name in PERSONA_MEMORY_FILE, apart from the default chat's: renaming the persona moves them, editing its prompt or replacing it under the same name keeps them, and deleting it deletes them (the question says how many). Unsaved custom personas, image personas and games have none. False: memories in the default chat only. |
+| `PERSONA_MEMORIES` | `True` | PERSONA_MEMORIES: each saved custom persona (one whose replies are labelled "Musiclyse (name)") keeps memories of its own, as the default chat does: /memory saves one, /memory list reads or deletes them, /memory on and off switch them for that persona only, and its new conversations get them as a note. They're kept under its name in PERSONA_MEMORY_FILE, apart from the default chat's: renaming the persona moves them, editing its prompt or replacing it under the same name keeps them, and deleting it deletes them (the question says how many). Unsaved custom personas and games have none (a saved persona with an /image-persona picture has its own, like any saved persona). False: memories in the default chat only. |
 | `PERSONA_MEMORY_FILE` | `""` | "" = persona-memories.json beside this script |
 | `PERSONA_LONG_DESCRIPTIONS` | `True` | PERSONA_LONG_DESCRIPTIONS: a custom persona's description can be any length that fits in the chat model's context window together with Musiclyse's own instructions (at OLLAMA_NUM_CTX 180,000, about 177,000 characters); one that doesn't is refused with how far over it is. Saved chats with such a persona load. False: at most 4,000 characters. |
 | `MEMORY_IN_GAME_MESSAGE` | `True` | MEMORY_IN_GAME_MESSAGE: /memory in a game says memories can't be saved there and to leave the game with /game-exit. False: it suggested /persona reset, which doesn't work in a game. |
@@ -607,7 +620,7 @@ Grouped as in the settings file.
 | `SIMILARITY_DEFAULT_PERSONA_ONLY` | `True` | SIMILARITY_DEFAULT_PERSONA_ONLY: while a custom or game persona is on, a comparison export's audio-similarity lines (the "Overall sonic similarity" paragraph and its scores) aren't sent to the chat, so only the default chat can quote them; a persona can still say how alike the songs sound from everything else. The default chat gets them either way. False: personas get those lines too. |
 | `MEMORY_STATUS_COMMAND` | `True` | MEMORY_STATUS_COMMAND: /memory status says whether memories are on for the default persona or for the saved persona in use ("Memories for <name> are currently turned on."). False: it lists the /memory commands, as for any mistyped one. |
 | `MEMORY_CHECK_COMMAND` | `True` | MEMORY_CHECK_COMMAND: /memory check opens a list of the default persona and every saved persona with its memory setting and how many memories it has; Enter turns the highlighted one's memories on or off (saved at once; no memory is made). False: /memory check asks for a memory about "check". |
-| `MEMORY_TOGGLE_NEEDS_OWNER` | `True` | MEMORY_TOGGLE_NEEDS_OWNER: in a game, or with a custom persona that has no memories of its own (unsaved, or made from a picture), /memory on, off and status say why, as saving a memory there does. False: on and off change the default persona's setting without saying so. |
+| `MEMORY_TOGGLE_NEEDS_OWNER` | `True` | MEMORY_TOGGLE_NEEDS_OWNER: in a game, or with a custom persona that has no memories of its own (unsaved), /memory on, off and status say why, as saving a memory there does. False: on and off change the default persona's setting without saying so. |
 | `PERSONA_MENUS_ALPHABETICAL` | `True` | PERSONA_MENUS_ALPHABETICAL: /personaload and /memory check list saved personas A to Z (letter case and accents ignored); the saves file keeps its own order. False: the order they were saved in. |
 | `HELP_CATCH_UP` | `True` | HELP_CATCH_UP: /help (and the start-up list) also name what had no line there: /play's start-end form, --stills on a video load, /songload and /audioload later in a line, and the keys. False: they aren't named. |
 | `CHAT_HOWTO_CATCH_UP` | `True` | CHAT_HOWTO_CATCH_UP: the default chat's how-to notes (only those; its voice and everything else in its system prompt are unchanged, and custom personas and games never get these notes) also name: --cover/--photo, /songreanalyse by name, the batch folder, --combine, /songload "", loads later in a line, video tools by name, what a chat save holds, persona reply labels and long descriptions, the Up/Down history and Ctrl-C at the prompt. False: the notes don't name them. |
@@ -622,11 +635,12 @@ Grouped as in the settings file.
 | `PERSONASAVE_NAME_ARGUMENT` | `True` | PERSONASAVE_NAME_ARGUMENT: /personasave "Captain" saves the current persona under the name Captain straight away (without the quote marks; the usual name rules and the replace question still apply; /personasave "" asks for a name). False: it says to use /personasave on its own. |
 | `PERSONA_NAME_QUOTES_DROPPED` | `True` | PERSONA_NAME_QUOTES_DROPPED: a name typed at /personasave's question, or when renaming in /personaload, loses one pair of quote marks around it ("Captain" is saved as Captain). False: kept as typed. |
 | `CHAT_HOWTO_EXPORT_INSIDE` | `True` | CHAT_HOWTO_EXPORT_INSIDE: the default chat's how-to notes describe exporting with /songexport only, and /help's /songexport line no longer says "as the exporter script does" -- running the export script outside Musiclyse isn't suggested. Nothing else in the default chat's system prompt changes. False: the notes also mention running the exporter script, and /help's line says "as the exporter script does". |
-| `CHAT_HOWTO_PRE49` | `True` | CHAT_HOWTO_PRE49: the default chat's how-to notes also say that a chat not saved yet gets a save named with the date and time from a bare /chatsave, and that a saved persona can't be called "Default persona" (with PERSONA_NAME_NOT_DEFAULT). The notes on /persona "" and /personasave "Name" follow their own settings. False: the notes don't say these two things. |
 | `CHAT_WIKI_LOOKUP_DEBUG` | `False` | True: Wikipedia lookups in the chat print their diagnostic notes (for troubleshooting). |
 | `UNDO_COMMAND` | `True` | /undo removes the last thing you sent and everything it added to the conversation: your message and its images, the reply, and songs, Wikipedia articles and videos loaded with it. Repeat it to go further back, up to the last /clear, /clearall, /chatload, persona or game change. False: there is no /undo command. |
 | `UNDO_FLAG` | `"/undo"` | The name of the /undo command. |
 | `UNDO_REDRAWS_SCREEN` | `True` | After /undo the window is cleared and the conversation is shown again without the removed part, start-up text included (not during games). False: the window is left as it is. |
+| `UNDO_FIRST_WARNING` | `True` | The /undo redraw (UNDO_REDRAWS_SCREEN) clears the whole Terminal window, the lines from before Musiclyse started included (the commands that launched it and anything earlier), and those can't be put back. So the first /undo of each session that would redraw (in a terminal, not in a game, with something to undo) says so and waits for one key: Y or Return goes ahead, N or Esc goes back with nothing undone. Once confirmed it isn't asked again until Musiclyse is started again (persona changes, games, /clear and /clearall don't bring it back). False: no question. |
+| `UNDO_WARNING_SHORT` | `True` | That question in its short form, on one line ("/undo will delete everything in the terminal window from before the start of this Musiclyse session, ..."), with no "yes" or "no" printed after the key. False: a longer wording. |
 | `UNDO_RESTORES_MESSAGE` | `True` | After /undo the removed message is put back on the input line to edit or send again. False: the input line starts empty. |
 | `CHAT_MODEL_KNOWLEDGE_CUTOFF` | `{"gemma4": "January 2025"}` | When each chat model's own knowledge stops, by part of the model's name (matched as in CHAT_NUM_CTX_BY_MODEL). A model not listed is told only that it stops some time before today. |
 | `CHAT_IMAGES_FILL_CONTEXT` | `True` | The chat sends every image in the conversation as long as the conversation fits the model's context window (each counted as CHAT_IMAGE_TOKENS), instead of only the newest MAX_WRITER_IMAGES_PER_TURN. When it no longer fits, its oldest quarter goes in one go (CHAT_TRIM_HISTORY), images included. Scans keep MAX_WRITER_IMAGES_PER_TURN. False: past MAX_WRITER_IMAGES_PER_TURN images the oldest is left out of each request, so the model re-reads the conversation from there with every new image. |
@@ -641,7 +655,7 @@ Grouped as in the settings file.
 | `CHAT_MEMORY_MAX_TOKENS` | `2000` | Memories. MEMORY_FLAG on its own asks the chat model for a short memory of the conversation (with a topic after it, of that one thing) and shows it on a screen: Enter saves it, e edits it, Esc cancels. "MEMORY_FLAG list" shows them (Enter reads one, d deletes one); "MEMORY_FLAG off" / "on" stop or restart bringing them into conversations (remembered between sessions). In the default chat (and, with PERSONA_MEMORIES, each saved custom persona; never games), each new conversation gets the saved memories as one note after the system prompt -- memories saved with a loaded track first, then the newest -- up to CHAT_MEMORY_MAX_TOKENS; a track loaded later adds its own memories that weren't in that note. The default chat's how-to notes mention the command. False: no memories and no /memory command. |
 | `MEMORY_FLAG` | `"/memory"` | Memories. MEMORY_FLAG on its own asks the chat model for a short memory of the conversation (with a topic after it, of that one thing) and shows it on a screen: Enter saves it, e edits it, Esc cancels. "MEMORY_FLAG list" shows them (Enter reads one, d deletes one); "MEMORY_FLAG off" / "on" stop or restart bringing them into conversations (remembered between sessions). In the default chat (and, with PERSONA_MEMORIES, each saved custom persona; never games), each new conversation gets the saved memories as one note after the system prompt -- memories saved with a loaded track first, then the newest -- up to CHAT_MEMORY_MAX_TOKENS; a track loaded later adds its own memories that weren't in that note. The default chat's how-to notes mention the command. False: no memories and no /memory command. |
 | `MEMORY_COMMAND_GUARD` | `True` | /memory followed only by command words (list, on, off and the like, but not exactly list, on or off -- "/memory list off", say) is taken as a mistyped command: it lists the three /memory commands instead of saving a memory about those words. False: they're the memory's topic. |
-| `CHAT_PERSONA_SPEAKER` | `"Musiclyse (custom persona)"` | The name in front of each chat reply while a custom persona is on (one set with PERSONA_FLAG, one made from a picture, or one brought back with a saved chat), so its replies aren't taken for the default assistant's. The default chat and games keep their own names. Only the screen changes: nothing is sent to the chat model differently. With PERSONA_LABEL_NAMES on, the label names the saved persona instead ("Musiclyse (name)", or "Musiclyse (unsaved custom persona)"). False or "": "Musiclyse", as in the default chat (and PERSONA_LABEL_NAMES has no effect). |
+| `CHAT_PERSONA_SPEAKER` | `"Musiclyse (custom persona)"` | The name in front of each chat reply while a custom persona is on (one set with PERSONA_FLAG, with or without an /image-persona picture, or one brought back with a saved chat), so its replies aren't taken for the default assistant's. The default chat and games keep their own names. Only the screen changes: nothing is sent to the chat model differently. With PERSONA_LABEL_NAMES on, the label names the saved persona instead ("Musiclyse (name)", or "Musiclyse (unsaved custom persona)"). False or "": "Musiclyse", as in the default chat (and PERSONA_LABEL_NAMES has no effect). |
 
 ### Wikipedia lookup
 
@@ -665,6 +679,8 @@ Grouped as in the settings file.
 | Variable | Default | Description |
 |---|---|---|
 | `ENABLE_FILE_METADATA` | `True` | Read an audio file's tags (title, artist, album and the like) and embedded artwork when it is analysed. False: they aren't read. |
+| `SONG_LYRICS_TAG_WARNING` | `True` | Before /songanalyse or /songreanalyse scans a song audio file (not a video) whose tags hold no usable lyrics (judged as the scan judges them; /songanalyse only when the file isn't already saved), it says that adding them first, with a tool such as LyricsFinder, usually makes the scan quicker and its timestamps and section labels more accurate (an instrumental has none to add), and waits for one key: Y or Return scans, N or Esc cancels. Without a keyboard to answer (input not from a terminal) the warning is printed and the scan goes ahead. Needs ENABLE_FILE_METADATA. False: no warning. |
+| `SONG_BATCH_LYRICS_TAG_WARNING` | `True` | The same for /songbatch, once at the start: the song audio files in the folder that will be scanned (not already saved) and have no usable lyrics in their tags are listed, and one key starts the batch or cancels it. False: no warning. |
 | `BATCH_PAUSE_BETWEEN_TRACKS_S` | `20.0` | Seconds to wait between batch tracks, so macOS can reclaim memory before the next one. |
 | `BATCH_RETRY_CRASHED_ANALYSIS` | `True` | Retry a track once when its analysis process crashes. False: a crashed track is reported as failed. |
 | `BATCH_TRACK_TIMEOUT_S` | `None` | Optional time limit, in seconds, for each stage of one /songbatch track (each runs in its own process). None (default) = no limit. When set, a stage still running at the limit is stopped and the track is reported as failed, so one stuck track cannot stall an overnight batch. Leave generous room for long tracks and for the first run, which loads the listening model from disk. |
@@ -676,7 +692,7 @@ Grouped as in the settings file.
 | `BATCH_PRE_IDENTITY_SETTLE_S` | `5.0` | Seconds to wait, after the analysis models are unloaded, before the chat model is loaded to work out the singer. |
 | `BATCH_DEFAULT_FOLDER` | `"songbatch"` | A bare /songbatch (no folder given) analyses the folder with this name beside the script, when there is one; an absolute path works too. "": a bare /songbatch only shows how to use it. "songbatch", for /songbatch (0.8: "batch"). |
 | `SONG_BATCH_OLD_FOLDER` | `"batch"` | A bare /songbatch when there is no BATCH_DEFAULT_FOLDER folder beside the script, but one with this name (the folder 0.8 used), analyses that one and says so. "" turns this off. |
-| `EXPORT_COMMAND` | `True` | /songexport runs the exporter script beside this one (musiclyse-0.9-export.py, which can also be run outside Musiclyse) with the same arguments it takes there; no file or folder means the saves in saved-songs/, and empty quotes choose songs from a menu. False: no /songexport command. |
+| `EXPORT_COMMAND` | `True` | /songexport runs the exporter script beside this one (musiclyse-0.9.1-export.py, which can also be run outside Musiclyse) with the same arguments it takes there; no file or folder means the saves in saved-songs/, and empty quotes choose songs from a menu. False: no /songexport command. |
 | `EXPORT_WIKI_DB_FROM_SETTINGS` | `True` | When /songexport adds Wikipedia background (with --wiki, or by default if the exporter's settings say so) and you don't give --wiki-db yourself, it uses the database in WIKI_DB_PATH, as the chat does (when that file exists). The exporter itself is unchanged. False: the exporter's own default, music_wiki_heavy.db beside it. |
 | `BATCH_STALL_RETRY` | `True` | /songbatch: a track whose listening model produces nothing for BATCH_STALL_MINUTES is stopped and analysed again once (it had hung; results are not affected). False: no such check. |
 | `BATCH_STALL_MINUTES` | `10.0` | /songbatch: a track whose listening model produces nothing for BATCH_STALL_MINUTES is stopped and analysed again once (it had hung; results are not affected). False: no such check. |
@@ -717,7 +733,7 @@ Grouped as in the settings file.
 
 | Variable | Default | Description |
 |---|---|---|
-| `SONGFORMER_COMMAND` | `True` | SongFormer: the SongFormer helper beside this script (musiclyse-0.9-songformer.py) runs in SongFormer's own Python. Analyses run it to check their section maps (see SONGFORMER_CORRECT_STRUCTURE below); /songformer (SONGFORMER_SLASH_COMMAND) runs it on its own, writing only saved-songs/songformer/ and comparison reports. False: SongFormer isn't used at all. |
+| `SONGFORMER_COMMAND` | `True` | SongFormer: the SongFormer helper beside this script (musiclyse-0.9.1-songformer.py) runs in SongFormer's own Python. Analyses run it to check their section maps (see SONGFORMER_CORRECT_STRUCTURE below); /songformer (SONGFORMER_SLASH_COMMAND) runs it on its own, writing only saved-songs/songformer/ and comparison reports. False: SongFormer isn't used at all. |
 | `SONGFORMER_PYTHON` | `""` | SongFormer's own Python; "" = ~/SongFormer/env/bin/python (install_songformer.sh) |
 | `SONGFORMER_REPO` | `""` | SongFormer's code folder; "" = SongFormer beside this script, else ~/SongFormer/code |
 | `SONGFORMER_DEVICE` | `"auto"` | Auto (the Mac GPU when it works, else the CPU), mps or cpu |
@@ -753,7 +769,7 @@ Grouped as in the settings file.
 
 | Variable | Default | Description |
 |---|---|---|
-| `VIDEO_CHAT_MAX_TOKENS` | `32000` | Experimental visual-report input budget (estimated text tokens, before song context). |
+| `VIDEO_CHAT_MAX_TOKENS` | `64000` | Experimental visual-report input budget (estimated text tokens, before song context): a video whose report is longer doesn't load. 64000 from 0.9.1 (32000 before), for machines with at least 64 GB of memory. |
 | `VIDEO_CHAT_AUTO_FRAMES` | `0` | 0–8 evenly spaced reference images per loaded video; zero keeps text-only loading. |
 | `MUSICVIDEO_PAIR_FILE` | `"musicvideo-pair.json"` | In the video's folder: which song save it pairs with |
 | `MUSICVIDEO_COMMANDS` | `True` | /musicvideoanalyse <video>: analyse the song (audio), then the pictures (video), from one music video file. /musicvideoload <name>: load the song's text export and the video together, already paired, with matching timings. False: no music video commands. |
@@ -794,8 +810,11 @@ Grouped as in the settings file.
 | `SINGLE_QUOTED_LONGER_NAMES` | `True` | With APOSTROPHE_NOT_QUOTE: a single-quoted song or recording name with an apostrophe at the end of a word inside it -- /songload 'The Rollin' Band - Goin' Home' -- is read whole when that names an export (or a save, or a file); otherwise it ends at the first such apostrophe. False: it always ends at the first one. |
 | `MUSICVIDEO_ANALYSE_APOSTROPHES` | `True` | /musicvideoanalyse reads apostrophes as the other video commands do (VIDEO_COMMAND_APOSTROPHES), so --name Don't works instead of failing with "No closing quotation". False: such a line fails that way. |
 | `HELP_FRAME_PERSON_ONLY` | `True` | With VIDEO_FRAME_BY_TIME off and VIDEO_FRAME_BY_PERSON on, /help's line for /frame mentions people too. False: it says "<index>" only. |
-| `PERSONA_SAVE_COMMANDS` | `True` | /personasave, on its own with a text persona active (not the default assistant, an image persona or a game), asks for a name and saves that persona's prompt under it in PERSONA_SAVE_FILE; /personaload, on its own (in the default chat or a persona, not in a game), opens a menu of the saved names -- Enter loads one (checked exactly as /persona checks a description; the name is only for you, the chat model never sees it), d deletes, e renames, p shows the whole prompt and lets you edit it. False: no such commands. |
+| `PERSONA_SAVE_COMMANDS` | `True` | /personasave, on its own with a custom persona active (not the default assistant or a game), asks for a name and saves that persona's prompt under it in PERSONA_SAVE_FILE (a persona given a picture with /image-persona is saved with its picture: IMAGE_PERSONA_COMMAND); /personaload, on its own (in the default chat or a persona, not in a game), opens a menu of the saved names -- Enter loads one (checked exactly as /persona checks a description; the name is only for you, the chat model never sees it), d deletes, e renames, p shows the whole prompt and lets you edit it. False: no such commands. |
 | `PERSONA_SAVE_FILE` | `"saved-personas.json"` | Beside the scripts |
+| `IMAGE_PERSONA_COMMAND` | `True` | /image-persona "image file" (a path or web address, as a picture in a message is given), typed on the first line after a custom persona is approved -- before anything is sent to the chat -- gives the character a picture of how they look. One picture at a time. The picture alone is checked first, with its own rules (separate from how pictures in a conversation are handled): it is declined if Gemma considers it explicit, wouldn't engage with it in an ordinary conversation, it doesn't show one person or character (cartoon animals, robots and other fictional creatures count as characters), or it shows a real or drawn human who doesn't look 18 or over. A declined picture can be replaced by another until the first message. The persona then waits for your first message, with the picture giving its looks and outfit only (its time, place and everything else come from its description). /personasave also saves image personas: the picture is copied into PERSONA_IMAGE_FOLDER (beside PERSONA_SAVE_FILE), and /personaload, which marks them "(image based persona)", checks both the description and the picture before loading one. The old way (a /persona description pointing to "the person in this image", then the picture) is gone: such a description is an ordinary text persona. False: no /image-persona, and image personas work as in 0.9. |
+| `PERSONA_IMAGE_FOLDER` | `"saved-persona-images"` | Where saved personas' pictures are kept, beside PERSONA_SAVE_FILE (IMAGE_PERSONA_COMMAND). |
+| `PERSONA_STATUS_PICTURE` | `True` | /persona on its own says whether the current custom persona has a picture (IMAGE_PERSONA_COMMAND). False: it doesn't. |
 | `HELP_TIDY` | `True` | /help's commands line up (each description in the same column), /audioload's line shows that it loads several recordings, and the note on chat saves says they keep recordings and videos too. False: none of these. |
 | `HELP_FIT_WINDOW` | `True` | /help (and the list at start-up) fits the window: a description that doesn't fit wraps onto the next lines, starting under the description column; a command too long for its column has its description on the next line; notes wrap with an indent; /memory list, /memory on and /memory off are listed as three commands. The descriptions' words are the same. False: the list isn't fitted to the window. |
 | `HELP_SECTION_GAPS` | `True` | /help (and the list at start-up) is easier to read: a blank line before each section's heading (HELP_SECTION_GAPS), the headings in bold where colours are shown (HELP_BOLD_HEADINGS), and the tip after the list ("To chat about a track ...") wrapped to the window instead of breaking mid-word (HELP_TIP_FIT_WINDOW). The commands and descriptions are the same. Each False turns that part off. |
@@ -867,6 +886,7 @@ Every command's spelling can be changed in the settings file (or your own `music
 | `PERSONA_FLAG` | `"/persona"` |
 | `PERSONA_SAVE_FLAG` | `"/personasave"` |
 | `PERSONA_LOAD_FLAG` | `"/personaload"` |
+| `IMAGE_PERSONA_FLAG` | `"/image-persona"` |
 | `MUSICVIDEO_ANALYSE_FLAG` | `"/musicvideoanalyse"` |
 | `MUSICVIDEO_LOAD_FLAG` | `"/musicvideoload"` |
 | `SILENTVIDEO_ANALYSE_FLAG` | `"/silentvideoanalyse"` |
@@ -884,6 +904,7 @@ Every command's spelling can be changed in the settings file (or your own `music
 | `EXPORT_FLAG` | `"/songexport"` |
 | `SONGFORMER_FLAG` | `"/songformer"` |
 | `HELP_FLAG` | `"/help"` |
+| `ABOUT_FLAG` | `"/about"` |
 | `GAME_FLAG` | `"/game"` |
 | `GAME_EXIT_FLAG` | `"/game-exit"` |
 | `QUIET_FLAG` | `"/quiet"` |
@@ -927,7 +948,7 @@ These are environment variables, not settings. Set them before starting Musiclys
 | `/videoanalyse` | `/silentvideoanalyse` |
 | `/videoload` | `/silentvideoload` |
 
-Typing an old name says what the command is called now (`COMMAND_OLD_NAMES`). Settings of 0.8 that no longer exist have been left out of this reference; every setting listed here is in `musiclyse-0.9-settings.py`.
+Typing an old name says what the command is called now (`COMMAND_OLD_NAMES`). Settings of 0.8 that no longer exist have been left out of this reference; every setting listed here is in `musiclyse-0.9.1-settings.py`.
 
 
 
