@@ -14,7 +14,7 @@
 
 # About:
 
-Musiclyse is a Python script designed for high-spec Macs (it is easily portable to good quality Linux PCs) that enables local conversations about music. It utilises a multi-step song processing pipeline linked to an Ollama hosted local LLM of the user's choice. This consists of a pipeline process of Gemma 4 (in 0.7 and later), MOSS-Music, Essentia/PANNs, Discogs-400 genre detection to aid PANNs, Demucs separation fed to Omnizart, Wikipedia database RAG retrieval for artist context, metadata analysis (which will improve recognition for lyrics), several other smaller models, and a whole load of algorithmic code to glue these together so they work optimally. You're welcome to help improve the project to make its song recognition better!
+Musiclyse is a Python script designed for high-spec Macs (it is easily portable to good quality Linux PCs) that enables local conversations about music. It utilises a multi-step song processing pipeline linked to an Ollama hosted local LLM of the user's choice. This consists of a pipeline process of Gemma 4 (in 0.7 and later), MOSS-Music, Essentia/PANNs, Discogs-400 genre detection to aid PANNs, Demucs separation fed to Jamendo, Tsumugi+SheetSage2 for melody transcription (in 0.9.3 and later), Wikipedia database RAG retrieval for artist context, metadata analysis (which will improve recognition for lyrics), several other smaller models, and a whole load of algorithmic code to glue these together so they work optimally. You're welcome to help improve the project to make its song recognition better!
 
 # Key features:
 
